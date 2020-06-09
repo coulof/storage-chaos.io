@@ -29,10 +29,10 @@ rsync:
     # the remote server but outside this git repo. So I need to ignore them.
     params: --exclude=lab --exclude=s3_website.yml
   prod:
-    user: root
-    port: 22
-    host: lglbx122.lss.emc.com
-    dest: /usr/share/nginx/html
+    user: bestcow
+    port: 2222
+    host: bestcow.bizarreisbeautiful.com
+    dest: /home/bestcow/storage-monkey.io
     # Extra rsync parameters
     # I use `--rsync-path` here to run `rsync` with sudo permission.
     params: --rsync-path="sudo rsync" --exclude=lab --exclude=s3_website.yml

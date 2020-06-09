@@ -11,9 +11,9 @@ To use a [Secret](https://kubernetes.io/docs/concepts/configuration/secret/)<i c
 
 The premise
 ===========
-In the [previous post](kubernetes-event-monitoring.html) I presented how to use [kubernetes-event-exporter]() <i class="fab fa-github" style="color:{{page.scheme-link}}"></i> with Elasticsearch.
+In the [previous post](kubernetes-event-monitoring.html), I presented how to use [kubernetes-event-exporter]() <i class="fab fa-github" style="color:{{page.scheme-link}}"></i> with Elasticsearch.
 
-One of the problems I faced is that the tool doesn't follow the configuration guidelines from the [12 factor app](https://12factor.net/config) methodology.
+One of the problems I faced is that the tool doesn't follow the configuration guidelines from the [12-factor app](https://12factor.net/config) methodology.
 
 That is to say, we have to put the credentials in the YAML configuration rather than in environment variable :-(
 
@@ -38,26 +38,10 @@ data:
 
 ConfigMap
 ---------
-In the case of [k8s-events-reporting](https://eos2git.cec.lab.emc.com/coulof/k8s-events-reporting)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i> the ConfigMap looks like this
-```yaml
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: event-exporter-cfg
-data:
-  config.yaml.erb: |
-    route:
-      match:
-        - receiver: "dump"
-    receivers:
-      - name: "dump"
-        elasticsearch:
-          hosts:
-          - https://quickstart-es-http:9200
-          index: kube-events
-          username: elastic
-          password: <%= ENV['ES_PASSWORD'] %>
-```
+In the case of [k8s-events-reporting](https://github.com/coulof/k8s-events-reporting)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i> the ConfigMap looks like this:
+
+{% gist a9c73d015facf180a70d3e9dee4bd101 configmap.yaml %}
+
 The important piece is the last line, `<=% %>` is the erb syntax to call ruby code, and [ENV](https://ruby-doc.org/core-2.7.0/ENV.html)<i class="fas fa-gem" style="color:#CC342D"></i> is a hash to acces the environment variables.
  
 Why [ERB](https://docs.ruby-lang.org/en/master/ERB.html)<i class="fas fa-gem" style="color:#CC342D"></i>?
@@ -69,43 +53,4 @@ initContainer
 -------------
 Last but not least, here is the `Deployment` with the initContainer `config` that will craft the config file from both the `Secret` passed as an environment variable and the `ConfigMap` template. The `event-exporter` container can later use that file.
 
-{% highlight yaml %}
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: event-exporter
-spec:
-  replicas: 1
-    spec:
-      serviceAccountName: event-exporter
-      initContainers:
-      - name: config
-        image: "ruby:2.7-slim"
-        command: ['sh', '-c', 'erb /tmpl/config.yaml.erb > /data/config.yaml']
-        volumeMounts:
-          - name: cfgtmpl
-            mountPath: /tmpl
-          - name: configdir
-            mountPath: /data
-        env:
-          - name: ES_PASSWORD
-            valueFrom:
-              secretKeyRef:
-                name: quickstart-es-elastic-user
-                key: elastic
-      containers:
-        - name: event-exporter
-          image: opsgenie/kubernetes-event-exporter:0.7
-          imagePullPolicy: IfNotPresent
-          args:
-            - -conf=/data/config.yaml
-          volumeMounts:
-            - mountPath: /data
-              name: configdir
-      volumes:
-        - name: cfgtmpl
-          configMap:
-            name: event-exporter-cfg
-        - name: configdir
-          emptyDir: {}
-{% endhighlight %}
+{% gist a9c73d015facf180a70d3e9dee4bd101 deploy.yaml %}
