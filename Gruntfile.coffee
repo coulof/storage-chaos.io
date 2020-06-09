@@ -260,11 +260,11 @@ module.exports = (grunt) ->
         assetsDir: "<%= config.dist %>"
         includeTag: "?assets-inline"
         inlineImg: false
-        inlineSvg: true
+        inlineSvg: false
         inlineSvgBase64: false
         inlineLinkTags: true
         assetsUrlPrefix: "<%= config.base %><%= config.assets %>"
-        deleteOriginals: true
+        deleteOriginals: false
 
       dist:
         files: [
