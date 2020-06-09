@@ -50,6 +50,7 @@ kramdown:
 plugins:
   - jekyll-last-modified-at
   - jekyll-seo-tag
+  - jekyll-gist
 
 #
 # Almace Scaffolding settings
@@ -172,8 +173,8 @@ service_worker:
 
 # Google Analytics tracking code
 google_analytics:
-  enabled:      false
-  id:           168805273-1
+  enabled:      true
+  id:           UA-168805273-1
   url:          https://www.google-analytics.com/analytics.js
 
 # Site Twitter account handle
@@ -213,7 +214,7 @@ rss_excerpt:    false
 # Show or hide generator credits, require theme support
 #
 # Default:      true
-credits:        true
+credits:        false
 
 # Custom records in robots.txt
 #

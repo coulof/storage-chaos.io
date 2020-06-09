@@ -7,7 +7,7 @@ tags: lesson
 ---
 TL; DR
 ======
-To use a [Secret](https://kubernetes.io/docs/concepts/configuration/secret/)<i class="fas fa-dharmachakra" style="color:{{page.scheme-link}}"></i> value within a [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/)<i class="fas fa-dharmachakra" style="color:{{page.scheme-link}}"></i> you can use an [initContainer](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/)<i class="fas fa-dharmachakra" style="color:{{page.scheme-link}}"></i> to call a [template engine](https://en.wikipedia.org/wiki/ERuby)<i class="fab fa-wikipedia-w" style="color:{{page.scheme-link}}">.
+To use a [Secret](https://kubernetes.io/docs/concepts/configuration/secret/)<i class="fas fa-dharmachakra" style="color:{{page.scheme-link}}"></i> value within a [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/)<i class="fas fa-dharmachakra" style="color:{{page.scheme-link}}"></i> you can use an [initContainer](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/)<i class="fas fa-dharmachakra" style="color:{{page.scheme-link}}"></i> to call a [template engine](https://en.wikipedia.org/wiki/ERuby)<i class="fab fa-wikipedia-w" style="color:{{page.scheme-link}}"></i>.
 
 The premise
 ===========

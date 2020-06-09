@@ -6,15 +6,15 @@ desc: ・À propos ・
 ---
 Why this blog ? <i class="fas fa-rss"></i>
 ===============
-Before 2018, I used to work on the monitoring and reporting field.
-Circa 2018 I moved to a new role and started to work with Dell technologies storage enablers (vRO plugins, Ansible modules and Kubernetes CSI driver).
+Before 2018 and since a decaded, I was working in the monitoring and reporting field.
+Circa 2018, I moved to a new role and started to work with Dell Technologies storage enablers (vRO plugins, Ansible modules and Kubernetes CSI driver).
 
-This change, beyond the technology, modified drastically my interaction with partners and customers. In the monitoring field the competition is very harsh and we always have strive and struggle to get solutions.
-Within the open world there is more collaboration between the player of that eco-system. Thanks to 
+This change, beyond the technology, modified drastically my interaction with partners, customers and the overall ecosystem. In the monitoring field the competition is so harsh and we always have strive and struggle to get solutions.
+Within the open world, there is more collaboration between the player of that eco-system and knowledge share.
 
 I thought it was time to payback and share my experiences if it may help others.
 
-I hope you will enjoy the reading.
+I hope you will enjoy the reading :-)
 
 
 Why this name ?

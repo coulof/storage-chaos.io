@@ -10,10 +10,13 @@ default:
   name:         coulof
   email:        florian.coulombel@dell.com
   web:          https://storage-monkey.io
-  twitter:      coulof
+  twitter:      bauagonzo
 
-tester:
-  name:         Bryan
-  email:        test@test.com
-  web:          https://example.com/
-  twitter:      tester
+bryan:
+  name:         Bryan McFeeters
+  email:        bmcfeeters@dell.com
+
+audrius:
+  name:         Audrius Stripeikis
+  email:        A.Stripeikis@dell.com
+  twitter:      astripei

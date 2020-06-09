@@ -7,15 +7,15 @@ tags: lesson
 ---
 TL; DR
 ======
-For events monitoring you can use this ready-to-go [elastic](https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-deploy-elasticsearch.html) + [kibana](https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-deploy-kibana.html) + [k8s-event-exporter](https://github.com/opsgenie/kubernetes-event-exporter)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i> stack from : [k8s-events-reporting](https://eos2git.cec.lab.emc.com/coulof/k8s-events-reporting)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i>
+For events monitoring you can use this ready-to-go [elastic](https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-deploy-elasticsearch.html) + [kibana](https://www.elastic.co/guide/en/cloud-on-k8s/current/k8s-deploy-kibana.html) + [k8s-event-exporter](https://github.com/opsgenie/kubernetes-event-exporter)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i> stack from : [k8s-events-reporting](https://github.com/coulof/k8s-events-reporting)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i>
 
 The premise
 ===========
-As part of an internal project at Dell, I needed to measure the time between the different states of the PVC and PV through their lifecycles. 
+As part of an internal project at Dell, I needed to measure the time between the different PVC and PV states (Pending, Bound, Mounted, etc.) through their lifecycles. 
 
 For example, how long it takes for a PVC to be bounded to is volume? The same question between a volume request and mounted to a Pod. 
 
-The idea is to measure the performance of our different drivers ([csi-powermax](https://github.com/dell/csi-powermax)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i>, [csi-isilon](https://github.com/dell/csi-isilon)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i>, [csi-vxflexos](https://github.com/dell/csi-vxflexos)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i>, [csi-powerstore](https://github.com/dell/csi-powerstore)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i>) in various scenarios like one pod needs one hundred volumes or one hundred pods writing to the same volume, evaluate the impact of the volume size on creation or deletion, etc.
+The idea is to measure the performance of our different drivers ([csi-powermax](https://github.com/dell/csi-powermax)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i>, [csi-isilon](https://github.com/dell/csi-isilon)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i>, [csi-vxflexos](https://github.com/dell/csi-vxflexos)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i>, [csi-powerstore](https://github.com/dell/csi-powerstore)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i>) in various scenarios (e.g. one pod needs one hundred volumes, one hundred pods writing to the same volume, evaluate the impact of the volume size, etc.).
 
 The PV/PVC/Pod status is available with `kubectl get pv,pvc,po` and you can track the lifecycle through [Kubernetes events](https://kubernetes.io/docs/tasks/debug-application-cluster/)<i class="fas fa-dharmachakra" style="color:{{page.scheme-link}}"></i> with `kubectl get events`.
 
@@ -62,6 +62,6 @@ From now on, you can visualize the kubernetes events and keep them longer than t
 
 Wrap-up
 =======
-That [Kubernetes events monitoring stack](https://eos2git.cec.lab.emc.com/coulof/k8s-events-reporting)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i> have been used and tested for one-shot statistics and analytics. Nevertheless, the component and approach can fit other use-cases like observability, alerting, and monitoring.
+That [Kubernetes events monitoring stack](https://github.com/coulof/k8s-events-reporting)<i class="fab fa-github" style="color:{{page.scheme-link}}"></i> have been used and tested for one-shot statistics and analytics. Nevertheless, the component and approach can fit other use-cases like observability, alerting, and monitoring.
 
 There is more to say about the kubernetes-even-exporter configuration in the context of Kubernetes. It will be addressed in more detail in the [ConfigMap and Secrets](/configmap-and-secret.html) post.

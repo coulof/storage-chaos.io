@@ -10,4 +10,5 @@ end
 group :jekyll_plugins do
   gem "match_regex"
   gem 'jekyll-seo-tag'
+  gem 'jekyll-gist'
 end
