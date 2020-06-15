@@ -10,7 +10,7 @@ scheme-hover: "#2abcc8"
 scheme-code: "#2abcc8"
 scheme-hero-text: "#2abcc8"
 css: |
-  .post-content a{ color: #2abcc8; }
+  .post-content a { color: #2abcc8; }
   .fa, .fab, .fas { color: #2abcc8; }
 ---
 Every quarter Dell Technologies ships new versions of his CSI Drivers and Ansible modules.
@@ -34,7 +34,7 @@ For the Ansible modules you will have:
 
 ---
 For more details you can check :
-* The product guides and release notes in the repositories for [csi-powerstore](https://github.com/dell/csi-powerstore/)<i class="fab fa-github"></i> , [csi-powermax](https://github.com/dell/csi-powermax/)<i class="fab fa-github"></i>, [csi-isilon](https://github.com/dell/csi-isilon)<i class="fab fa-github"></i>, [csi-unity](https://github.com/dell/csi-unity), [csi-vxflexos](https://github.com/dell/csi-vxflexos)<i class="fab fa-github"></i>, [ansible-unity]() and [ansible-isilon]()
+* The product guides and release notes in the repositories for [csi-powermax v1.3](https://github.com/dell/csi-powermax/)<i class="fab fa-github"></i>, [csi-isilon v1.2](https://github.com/dell/csi-isilon)<i class="fab fa-github"></i>, [csi-unity v1.2](https://github.com/dell/csi-unity), [csi-vxflexos v1.1.5](https://github.com/dell/csi-vxflexos)<i class="fab fa-github"></i>, [ansible-unity v1.0](https://github.com/dell/ansible-unity) and [ansible-isilon v1.1](https://github.com/dell/ansible-isilon)
 * The FAQs on on [Dell container community website](https://www.dell.com/community/Containers/)<i class="fas fa-laptop-code"></i>:
   * [FAQ for CSI Driver for PowerMax](https://www.dell.com/community/Containers/FAQ-CSI-Driver-for-PowerMax-v1-2/m-p/7377675/highlight/true#M38)<i class="fas fa-laptop-code"></i>
   * [FAQ for CSI Driver for Unity](https://www.dell.com/community/Containers/FAQ-CSI-Driver-for-Unity/m-p/7422312/highlight/true#M45)<i class="fas fa-laptop-code"></i>
