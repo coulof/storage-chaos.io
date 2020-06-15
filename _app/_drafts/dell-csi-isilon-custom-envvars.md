@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Custom environment variables CSI Isilon
+title: Customize environment variables of CSI Isilon
 desc: ・ Paramétrer les variables d'environnement pour le driver CSI Isilon ・
 category: note
 tags: wip
@@ -8,5 +8,7 @@ tags: wip
 
 TL; DR
 ======
-Let's have another use of initContainers, templating and entrypoint to customize a container startup.
+Let's have another use of [initContainers](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/), templating and entrypoint to customize a container startup.
 
+The premise
+===========
