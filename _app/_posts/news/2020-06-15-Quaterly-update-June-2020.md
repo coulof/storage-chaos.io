@@ -19,7 +19,7 @@ Every quarter Dell Technologies ships new versions of his CSI Drivers and Ansibl
 Dell EMC has anounced new set of CSI Drivers for their storage arrays. Some highliths for these June 2020 releases:
 * Qualifications for Openshift 4.3 and Kubernetes 1.16 for all the drivers
 * Easy upgrade with the CSI Operator for all the drivers
-* Helm 3 support for sll the drivers
+* Helm 3 support for all the drivers
 * Multi-array support for PowerMax and Unity
 * NFS support for Unity
 * Volume expansion for Isilon
