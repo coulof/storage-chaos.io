@@ -246,7 +246,8 @@ defaults:
       scheme-code: "#26a6fe"
       scheme-hero-text: "#26a6fe"
       css: |
-        .post-content a{ color: #26a6fe; }
+        .post-content a { color: #26a6fe; }
+        .fa, .fab, .fas { color: #26a6fe; }
   -
     scope:
       path: "*/*/ruby/"
@@ -257,7 +258,8 @@ defaults:
       scheme-code: "#e94444"
       scheme-hero-text: "#e94444"
       css: |
-        .post-content a{ color: #e94444; }
+        .post-content a { color: #e94444; }
+        .fa, .fab, .fas { color: #e94444; }
   -
     scope:
       path: "*/*/dell/"
@@ -268,4 +270,5 @@ defaults:
       scheme-code: "#a274bf"
       scheme-hero-text: "#a274bf"
       css: |
-        .post-content a{ color: #a274bf; }
+        .post-content a { color: #a274bf; }
+        .fa, .fab, .fas { color: #a274bf; }
