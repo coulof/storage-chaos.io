@@ -3,6 +3,7 @@ layout: page
 title: About
 permalink: /about/
 desc: ・À propos ・
+scheme-link: "#FF9F05"
 ---
 Why this blog ? <i class="fas fa-rss"></i>
 ===============

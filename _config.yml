@@ -68,7 +68,7 @@ dev:            false
 # Site name
 #
 # Default:      Almace Scaffolding
-name:           Storage-Monkey.io
+name:           Storage-Chaos.io
 
 # Site short name
 #
@@ -84,7 +84,7 @@ name:           Storage-Monkey.io
 # - name_short: Sparanoid
 #
 # Default:      AMSF
-name_short:     sm.io
+name_short:     sc.io
 
 # Site description
 #
@@ -131,7 +131,7 @@ feed:           /feed.xml
 # URLs for these fields
 #
 # Default:      https://sparanoid.com
-url:            https://storage-monkey.io
+url:            https://storage-chaos.io
 
 # Media assets URL
 #

@@ -28,11 +28,6 @@
 // EXAMPLE: amsf.github.io custom appearance
 :root {
   --font-size: 1.3vw;
-  --link-color-h: 37;
-  --link-color-s: 98%;
-  --link-color-l: 62%;
-  --code-color-h: calc(var(--link-color-h) + 100);
-  --code-color-s: calc(var(--link-color-s) * .2 + 40%);
 }
 .content header {
   --header-height: 10vh;

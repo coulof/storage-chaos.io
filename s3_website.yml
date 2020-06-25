@@ -29,4 +29,4 @@ cloudfront_distribution_config:
   aliases:
     quantity: 1
     items:
-      - storage-monkey.io
+      - storage-chaos.io
