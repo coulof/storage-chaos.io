@@ -4,14 +4,6 @@ title: June 2020 Dell storage enablers big update !
 desc: ・ Mise à jour des drivers CSI pour PowerMax, Isilon, Unity, VxFlexOS et modules Ansible pour Isilon & Unity ・
 category: news
 tags: news
-scheme-text: "#000"
-scheme-link: "#FF9F05"
-scheme-hover: "#FF9F05"
-scheme-code: "#FF9F05"
-scheme-hero-text: "#FF9F05"
-css: |
-  .post-content a { color: #FF9F05; }
-  .fa, .fab, .fas { color: #FF9F05; }
 ---
 Every quarter Dell Technologies ships new versions of his CSI Drivers and Ansible modules.
 
