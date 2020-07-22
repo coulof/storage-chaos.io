@@ -3,7 +3,7 @@ layout: post
 title: CSI credentials in Vault
 desc: ・  ・
 category: note
-tags: dell
+tags: wip
 ---
 
 TL; DR
