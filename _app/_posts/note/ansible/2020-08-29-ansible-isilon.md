@@ -48,7 +48,7 @@ Install Ansible modules for PowerScale/Isilon
 ---------------------------------------------
 The [Product Guide](https://github.com/dell/ansible-isilon/blob/master/dellemc_ansible/docs/Ansible%20for%20Dell%20EMC%20Isilon%20v1.1%20Product%20Guide.pdf)<i class="fab fa-github"></i> documents the module installation and usage (equivalent to `ansible-doc dellemc_isilon_[module]`).
 
-This example comes with a [Dockerfile](https://github.com/dell/ansible-storage-automation/blob/powerscale/Dockerfile)<i class="fab fa-github"></i> that has the required dependencies to run the playbook.
+This example comes with a [Dockerfile](https://github.com/dell/ansible-storage-automation/blob/master/powerscale/Dockerfile)<i class="fab fa-github"></i> that has the required dependencies to run the playbook.
 
 As the [ansible-isilon](https://github.com/dell/ansible-isilon)<i class="fab fa-github"></i> is very specific about Isilon SDK version, the most important line is :
 ```
@@ -70,14 +70,14 @@ The files
 ---------
 
 To use the playbook, you will have to update a couple of files:
-* [hosts.ini](isilon/homedir/hosts.ini) ; which has the inventory of Unix and Domain Controller
-* [credentials-isi.yml](isilon/homedir/credentials-isi.yml) ; which has the details of the PowerScale
-* [create_homedir_for_ad_users_in_isilon.yml](isilon/homedir/create_homedir_for_ad_users_in_isilon.yml) ; which is the playbook with all the tasks, where you have to update the variables `base_path` and `nfs_server_ip` in several sections to point to the PowerScale path and IP.
+* [hosts.ini](https://github.com/dell/ansible-storage-automation/blob/homedir/powerscale/homedir/hosts.ini)<i class="fab fa-github"></i> ; which has the inventory of Unix and Domain Controller
+* [credentials-isi.yml](https://github.com/dell/ansible-storage-automation/blob/homedir/powerscale/homedir/credentials-isi.yml)<i class="fab fa-github"></i> ; which has the details of the PowerScale
+* [create_homedir_for_ad_users_in_isilon.yml](https://github.com/dell/ansible-storage-automation/blob/homedir/powerscale/homedir/create_homedir_for_ad_users_in_isilon.yml)<i class="fab fa-github"></i> ; which is the playbook with all the tasks, where you have to update the variables `base_path` and `nfs_server_ip` in several sections to point to the PowerScale path and IP.
 
 
 List usage in Ansible
 ---------------------
-The first tip is in task [Get userbase from Active Directory](https://github.com/dell/ansible-storage-automation/blob/powerscale/homedir/create_homedir_for_ad_users_in_isilon.yml#L2)<i class="fab fa-github"></i> with :
+The first tip is in task [Get userbase from Active Directory](https://github.com/dell/ansible-storage-automation/blob/master/powerscale/homedir/create_homedir_for_ad_users_in_isilon.yml#L2)<i class="fab fa-github"></i> with :
 {% raw %}
 ```yaml
     - set_fact:
@@ -86,7 +86,7 @@ The first tip is in task [Get userbase from Active Directory](https://github.com
 ```
 {% endraw %}
 The `set_fact` creates two lists of users that will be reused across the playbook.
-With the object list, we can loop through and execute the same task for each user as done in the [FS creation](https://github.com/dell/ansible-storage-automation/blob/powerscale/homedir/create_homedir_for_ad_users_in_isilon.yml#L49)<i class="fab fa-github"></i> :
+With the object list, we can loop through and execute the same task for each user as done in the [FS creation](https://github.com/dell/ansible-storage-automation/blob/master/powerscale/homedir/create_homedir_for_ad_users_in_isilon.yml#L49)<i class="fab fa-github"></i> :
 {% raw %}
 ```yaml
       dellemc_isilon_filesystem:
@@ -98,7 +98,7 @@ With the object list, we can loop through and execute the same task for each use
 ```
 {% endraw %}
 
-Or make it easy to find orphan homedirs by playing with list operations when [listing unix mounted dirs](https://github.com/dell/ansible-storage-automation/blob/homedir/powerscale/homedir/create_homedir_for_ad_users_in_isilon.yml#L167)<i class="fab fa-github"></i> :
+Or make it easy to find orphan homedirs by playing with list operations when [listing unix mounted dirs](https://github.com/dell/ansible-storage-automation/blob/fa442adf4602f792c0048c1b93527afb5d2433d7/powerscale/homedir/create_homedir_for_ad_users_in_isilon.yml#L167)<i class="fab fa-github"></i> :
 {% raw %}
 ```yaml
     - name: Capture files in path and register
@@ -129,7 +129,7 @@ As stated by the [Kernel documentation](https://www.kernel.org/doc/Documentation
 
 There are plenty of discussions about that topic on [Stackoverflow](https://unix.stackexchange.com/questions/393930/merge-changes-to-upper-filesystem-to-lower-filesystem-in-linux-overlay-overlayf)<i class="fab fa-stack-overflow"></i>.
 
-To achieve it I used `unionfs-fuse` which is available from Ubuntu repo or [CentOS third-party repo](https://centos.pkgs.org/7/repoforge-x86_64/fuse-unionfs-0.26-1.el7.rf.x86_64.rpm.html)<i class="fab fa-centos"></i>. The obvious advantage of Filesystem in Userspace is that I won't need to recompile the Linux kernel to use it. In the [/etc/fstab](https://github.com/dell/ansible-storage-automation/blob/homedir/powerscale/homedir/create_homedir_for_ad_users_in_isilon.yml#L154)<i class="fab fa-github"></i> we can use `unionfs#` to mount a FUSE filesystem :
+To achieve it I used `unionfs-fuse` which is available from Ubuntu repo or [CentOS third-party repo](https://centos.pkgs.org/7/repoforge-x86_64/fuse-unionfs-0.26-1.el7.rf.x86_64.rpm.html)<i class="fab fa-centos"></i>. The obvious advantage of Filesystem in Userspace is that I won't need to recompile the Linux kernel to use it. In the [/etc/fstab](https://github.com/dell/ansible-storage-automation/blob/fa442adf4602f792c0048c1b93527afb5d2433d7/powerscale/homedir/create_homedir_for_ad_users_in_isilon.yml#L154)<i class="fab fa-github"></i> we can use `unionfs#` to mount a FUSE filesystem :
 
 ```yaml
         line: "unionfs#/mnt/nfs_students=RW:/mnt/nfs_teachers=RW /home/ fuse cow 0 0"
@@ -137,7 +137,7 @@ To achieve it I used `unionfs-fuse` which is available from Ubuntu repo or [Cent
 
 File system removal
 -------------------
-It is possible to [remove PowerScale/Isilon file system](https://github.com/dell/ansible-storage-automation/blob/homedir/powerscale/homedir/create_homedir_for_ad_users_in_isilon.yml#L182)<i class="fab fa-github"></i> with the Ansible directive :
+It is possible to [remove PowerScale/Isilon file system](https://github.com/dell/ansible-storage-automation/blob/fa442adf4602f792c0048c1b93527afb5d2433d7/powerscale/homedir/create_homedir_for_ad_users_in_isilon.yml#L182)<i class="fab fa-github"></i> with the Ansible directive :
 {% raw %}
 ```yaml
     - name: Remove Filesystem and Quota for missing students from AD
