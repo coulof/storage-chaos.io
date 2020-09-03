@@ -262,6 +262,18 @@ defaults:
         .fa, .fab, .fas { color: #e94444; }
   -
     scope:
+      path: "*/*/ansible/"
+    values:
+      scheme-text: "#000"
+      scheme-link: "#e94444"
+      scheme-hover: "#e94444"
+      scheme-code: "#e94444"
+      scheme-hero-text: "#e94444"
+      css: |
+        .post-content a { color: #e94444; }
+        .fa, .fab, .fas { color: #e94444; }
+  -
+    scope:
       path: "*/*/dell/"
     values:
       scheme-text: "#000"
