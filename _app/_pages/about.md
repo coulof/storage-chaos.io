@@ -7,7 +7,7 @@ scheme-link: "#FF9F05"
 ---
 Why this blog ? <i class="fas fa-rss"></i>
 ===============
-Before 2018 and since a decaded, I was working in the monitoring and reporting field.
+Before 2018 and since a decade, I was working in the monitoring and reporting field.
 Circa 2018, I moved to a new role and started to work with Dell Technologies storage enablers (vRO plugins, Ansible modules and Kubernetes CSI driver).
 
 This change, beyond the technology, modified drastically my interaction with partners, customers and the overall ecosystem. In the monitoring field the competition is so harsh and we always have strive and struggle to get solutions.
@@ -42,6 +42,10 @@ Colophon
 
 * [AMSF](https://sparanoid.com/lab/amsf/) ([Source](https://github.com/sparanoid/sparanoid.com)) -
 * [color wheel](https://www.flaticon.com/authors/freepik)
+
+Disclaimer
+==========
+Opinions are my own and not the views of my employer.
 
 Credits
 =======

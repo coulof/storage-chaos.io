@@ -262,6 +262,18 @@ defaults:
         .fa, .fab, .fas { color: #e94444; }
   -
     scope:
+      path: "*/*/ansible/"
+    values:
+      scheme-text: "#000"
+      scheme-link: "#e94444"
+      scheme-hover: "#e94444"
+      scheme-code: "#e94444"
+      scheme-hero-text: "#e94444"
+      css: |
+        .post-content a { color: #e94444; }
+        .fa, .fab, .fas { color: #e94444; }
+  -
+    scope:
       path: "*/*/dell/"
     values:
       scheme-text: "#000"
@@ -272,3 +284,15 @@ defaults:
       css: |
         .post-content a { color: #a274bf; }
         .fa, .fab, .fas { color: #a274bf; }
+  -
+    scope:
+      path: "*/*/linux/"
+    values:
+      scheme-text: "#000"
+      scheme-link: "#2abcc8"
+      scheme-hover: "#2abcc8"
+      scheme-code: "#2abcc8"
+      scheme-hero-text: "#2abcc8"
+      css: |
+        .post-content a { color: #2abcc8; }
+        .fa, .fab, .fas { color: #2abcc8; }

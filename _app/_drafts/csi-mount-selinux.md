@@ -2,7 +2,7 @@
 layout: post
 title: CSI Mount SElinux
 category: note
-tags: 
+tags: wip
 ---
 https://wiki.gentoo.org/wiki/SELinux
 https://github.com/SELinuxProject/refpolicy/tree/master/policy/support
