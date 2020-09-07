@@ -30,15 +30,15 @@ More than 15 years later, enterprises of any size still use home directories on 
 
 In the following article, we will show how to use [Ansible](https://www.ansible.com/)<i class="fab fa-redhat"></i> to manage home directories hosted on a PowerScale array in a university.
 The predicate is that [Active Directory](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-ds-simplified-administration)<i class="fab fa-windows"></i> **is the reference** for the userbase. Each LDAP user can be either in the *student* group or the *teacher* group.
-Any student or teacher in AD must have his homedir in PowerScale and be accessible via NFS exports. Any student who is no longer enrolled and not in AD will have thier homedir removed.
+Any student or teacher in AD must have his homedir in PowerScale and be accessible via NFS exports. Any student who is no longer enrolled and not in AD will have their homedir removed.
 
 The ansible playbook will :
-* get the list of students and teachers from AD
-* create a unix home directory in PowerScale/Isilon for each user
-* set different quotas if the user is a student or a teacher
-* have daily snapshots of the home directories with varying policies of retention if for the students and teachers
-* mount the home directories in a list of Unix server
-* cleanup the home directories of students that are not in the AD anymore
+* Get the list of students and teachers from AD
+* Create a unix home directory in PowerScale/Isilon for each user
+* Set different quotas if the user is a student or a teacher
+* Have daily snapshots of the home directories with varying policies of retention if for the students and teachers
+* Mount the home directories in a list of UNIX server
+* Cleanup the home directories of students that are not in the AD anymore
 
 The implementation
 ===================
