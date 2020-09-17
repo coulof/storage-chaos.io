@@ -20,6 +20,7 @@ In this article you will learn how to use [CloudIQ webhooks](https://cloudiq.emc
   - [ServiceNow Scripted REST API](#servicenow-scripted-rest-api)
   - [Configure CloudIQ Webhook](#configure-cloudiq-webhook)
   - [Full process in video](#full-process-in-video)
+  - [Testing](#testing)
 - [What's next?](#whats-next)
 
 Webhook ? What webhook ?
@@ -28,7 +29,7 @@ To paraphare [Wikipedia](https://en.wikipedia.org/wiki/Webhook)<i class="fab fa-
 
 In other terms, it allows users to create new behavior or actions from an HTTP call. It is popular way to have real-time updates with third-party applications.
 
-In context of CloudIQ, you can use the webhook feature to notify 3rd party application of health alert on monitored storage arrays.
+In context of CloudIQ, you can use the webhook feature to notify 3rd party application of health issue on monitored storage arrays.
 At the time of this post publication only health event can trigger a webhook, but it will be extended to other type of events in later releases.
 
 ServiceNow Development resources
@@ -106,7 +107,7 @@ The reference documentation for Scripted REST API is available [here](https://do
 To create the scripted REST and handle the webhook there are few steps :
 1. Create a resource
 2. Add a request header to pass the header `x-ciq-event`
-3. Add the script to map CloudIQ attributes to ServiceNow ticket fields
+3. Add the script to map CloudIQ attributes to ServiceNow ticket fields in the resource
 
 > ⚠ In the following example we are not verifying the signature given by `x-ciq-signature` header. Indeed CloudIQ sign the payload with an exact string that is posted. Within the Scripted REST we manipulate a JSON Object not a string. 
 
@@ -114,11 +115,12 @@ To create the scripted REST and handle the webhook there are few steps :
 {% gist f5e17057d78ede39a7b66d818996fa53 ciq_webhook.js %}
 
 
+TODO how do we close the alert ?
 
 
 Configure CloudIQ Webhook
 -------------------------
-
+Once the Scripted REST 
 From the CloudIQ GUI under Admin > Webhooks > Add a webhook :
 * URL ; where a **HTTP POST** operation will be perform.
 * Secret ; is pass-phrase that can be used to verify the signature of the event and make sure it comes from CloudIQ. 
@@ -132,6 +134,13 @@ Full process in video
   <source src='assets/img/snow/ciq_wh_snow.mp4' type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
 </video>
 
+Testing
+-------
+It is possible to test the script works according to your needs by using ServiceNow [REST API explorer](https://developer.servicenow.com/dev.do#!/learn/learning-plans/orlando/technology_partner_program/app_store_learnv2_rest_orlando_introduction_to_the_rest_api_explorer) where you can select the namespace for our new script and pass it, at least, the header `x-ciq-event` and the [Payload](#payload).
+
+Other option is to go in CloudIQ and redeliver an existing event like below : 
+
+![Image](assets/img/snow/redeliver.gif){: .size-small}
 
 What's next?
 ============
