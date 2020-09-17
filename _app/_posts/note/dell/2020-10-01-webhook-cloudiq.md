@@ -1,48 +1,53 @@
 ---
 layout: post
-title: Webhook usage with CloudIQ
-desc: ・Utilisation des Webhooks avec CloudIQ ・
+title: CloudIQ Webhook to ServiceNow 
+desc: ・Utilisation des Webhooks avec CloudIQ pour s'int・
 category: note
 tags: dell
 ---
+TL;DR
+=====
+In this article you will learn how to use [CloudIQ webhooks](https://cloudiq.emc.com/ui/index.html#/webhooks)<i class="fas fa-laptop-code"></i> to open a ticket in [ServiceNow](https://www.servicenow.com/)<i class="fas fa-ticket-alt"></i>.
 
+- [TL;DR](#tldr)
 - [Webhook ? What webhook ?](#webhook--what-webhook-)
-- [developer.servicenow.com<i class="fas fa-ticket-alt"></i>](#developerservicenowcomi-classfas-fa-ticket-alti)
+- [ServiceNow Development resources](#servicenow-development-resources)
 - [From CloudIQ notification to ServiceNow incident](#from-cloudiq-notification-to-servicenow-incident)
-  - [When is it triggered?](#when-is-it-triggered)
+  - [When is a webhook triggered?](#when-is-a-webhook-triggered)
   - [Webhook event details](#webhook-event-details)
     - [Headers](#headers)
     - [Payload](#payload)
   - [ServiceNow Scripted REST API](#servicenow-scripted-rest-api)
   - [Configure CloudIQ Webhook](#configure-cloudiq-webhook)
+  - [Full process in video](#full-process-in-video)
 - [What's next?](#whats-next)
 
 Webhook ? What webhook ?
 ========================
-To paraphare [wikipedia](https://en.wikipedia.org/wiki/Webhook) which paraphrases [Altassian](https://developer.atlassian.com/server/jira/platform/webhooks/) a webhook is a user-defined callback over HTTP.
+To paraphare [Wikipedia](https://en.wikipedia.org/wiki/Webhook)<i class="fab fa-wikipedia-w"></i> which paraphrases [Altassian](https://developer.atlassian.com/server/jira/platform/webhooks/) a webhook is a user-defined callback over HTTP.
 
 In other terms, it allows users to create new behavior or actions from an HTTP call. It is popular way to have real-time updates with third-party applications.
 
 In context of CloudIQ, you can use the webhook feature to notify 3rd party application of health alert on monitored storage arrays.
 At the time of this post publication only health event can trigger a webhook, but it will be extended to other type of events in later releases.
 
-[developer.servicenow.com](https://developer.servicenow.com/dev.do)<i class="fas fa-ticket-alt"></i>
-==========================
-ServiceNow offers tons of resources to learn and try ServiceNow features on : https://developer.servicenow.com/
+ServiceNow Development resources
+================================
+ServiceNow offers tons of resources to learn and try ServiceNow features on [developer.servicenow.com](https://developer.servicenow.com/dev.do)<i class="fas fa-ticket-alt"></i>
 
 One of the greatest feature is to spin an on-demand instance with a release of your choice and sample data. The following tutorial has been implemented and tested with on-demand instances.
 
 
 From CloudIQ notification to ServiceNow incident
 ================================================
-In this chapter we will present how to integrate CloudIQ with ServiceNow. The objective is to create an SNOW incident from CIQ notification. 
+In this chapter we will present how to integrate CloudIQ with ServiceNow. The objective is to create a SNOW incident from CIQ notification. 
 
-Multiple options have been explored for the prototype (API routing with Sinatra, AWS Lambda) and the easiest and most relevant solution for ServiceNow
+Multiple options have been explored for that prototype (API routing with Sinatra, AWS Lambda) ; the easiest and most relevant solution for ServiceNow is to use the Script REST API feature.
 
 
-When is it triggered?
-----------------------
-At the time of the publication an event is triggered on health score change.
+When is a webhook triggered?
+----------------------------
+At the time of the publication a notification is triggered on health score change. <!-- @FME when do we have -->
 
 Webhook event details
 ---------------------
@@ -56,28 +61,56 @@ Useful data is transfered in
 |x-ciq-event-version|x.y    |Indicates the version of payload contents where x represent the MAJOR field and y represents the MINOR field.|
 |x-ciq-delivery-id  |xxxx   |Uniquely identifies the delivery|
 |x-ciq-previous-delivery-id|yyyy|This header will be present only if this delivery happens to be a redelivery of a previous delivery. The payload of this redelivery will be exactly the same as that of the previous delivery regardless of the current state of the system.  The CloudIQ GUI has the capability to redeliver a previous delivery.|
-|x-ciq-signature    |SHA-256=<GENERATED_SIGNATURE>|This is a SHA string that is generated using the shared (at time of webhook configuration) secret and the payload.  The recipient of the message can generate its own signature using the shared secret and the payload.  If both match, then it can be assumed that CloudIQ sent the message.|
+|x-ciq-signature    |SHA-256=SIGNATURE|This is a SHA string that is generated using the shared secret and the payload using [HMAC-SHA256](https://en.wikipedia.org/wiki/HMAC)<i class="fab fa-wikipedia-w"></i> algorithm.  The recipient of the message can generate the signature using the shared secret and the payload.  If both match, then it can be assumed that CloudIQ sent the message.|
 |User-Agent         |string| `DellEMC-CloudIQ-Webhooks/1.0.3`
 
 
 ### Payload
-You can check the health-score-payload schema here : 
-{% gist 84368abe0dfd504d8a018f57cf487898 health-score-schema.json %}
+You can check the health-score-payload schema [here](https://gist.github.com/coulof/f5e17057d78ede39a7b66d818996fa53#file-health-score-payload-json)<i class="fab fa-github"></i>.
+
+```json
+{
+  "systemDisplayIdentifier": "APM00175106686",
+  "systemName": "APM00175106686",
+  "systemModel": "Unity 450F",
+  "timestamp": 1594138375970,
+  "timestampIso8601": "2020-07-07T16:12Z",
+  "currentScore": 94,
+  "newIssues": [],
+  "resolvedIssues": [
+    {
+      "impact": -6,
+      "description": "Host 'lglac238.lss.emc.com' is not logged in to both SPs; this host will lose connectivity in the event of failover.",
+      "resolution": "This host does not have logged-in paths to both SPA and SPB.  Review your connectivity to ensure that all hosts have a connection to both SPs to ensure High Availability.",
+      "ruleId": "HOST_CONNECTIVITY_RULE",
+      "category": "CONFIGURATION",
+      "impactedObjects": [
+        {
+          "id": "APM00175106686__HOST__Host_57"
+        }
+      ]
+    }
+  ]
+}
+```
 
 ServiceNow Scripted REST API
 ----------------------------
 
-The reference documentation for Scripted REST API is available [here](https://docs.servicenow.com/bundle/paris-application-development/page/integrate/custom-web-services/concept/c_CustomWebServices.html).
+The reference documentation for Scripted REST API is available [here](https://docs.servicenow.com/bundle/paris-application-development/page/integrate/custom-web-services/concept/c_CustomWebServices.html)<i class="fas fa-ticket-alt"></i>.
 
-![Image](assets/img/snow/01_snow.png){: .size-small}
+To create the scripted REST and handle the webhook there are few steps :
+1. Create a resource
+2. Add a request header to pass the header `x-ciq-event`
+3. Add the script to map CloudIQ attributes to ServiceNow ticket fields
 
-![Image](assets/img/snow/02_snow.png){: .size-small}
+> ⚠ In the following example we are not verifying the signature given by `x-ciq-signature` header. Indeed CloudIQ sign the payload with an exact string that is posted. Within the Scripted REST we manipulate a JSON Object not a string. 
 
-![Image](assets/img/snow/03_snow.png){: .size-small}
 
-![Image](assets/img/snow/04_snow.png){: .size-small}
+{% gist f5e17057d78ede39a7b66d818996fa53 ciq_webhook.js %}
 
-![Image](assets/img/snow/05_snow.png){: .size-small}
+
+
 
 Configure CloudIQ Webhook
 -------------------------
@@ -86,6 +119,14 @@ From the CloudIQ GUI under Admin > Webhooks > Add a webhook :
 * URL ; where a **HTTP POST** operation will be perform.
 * Secret ; is pass-phrase that can be used to verify the signature of the event and make sure it comes from CloudIQ. 
 * List of systems ; The systems for which the URL should be invoked when an event is triggered.
+
+
+Full process in video
+---------------------
+
+<video controls preload='metadata' onclick='(function(el){ if(el.paused) el.play(); else el.pause() })(this)'>
+  <source src='assets/img/snow/ciq_wh_snow.mp4' type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+</video>
 
 
 What's next?
