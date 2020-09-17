@@ -47,11 +47,13 @@ Multiple options have been explored for that prototype (API routing with Sinatra
 
 When is a webhook triggered?
 ----------------------------
-At the time of the publication a notification is triggered on health score change. <!-- @FME when do we have -->
+At the time of the publication a notification is triggered on health score change. TODO when does the health score change
 
 Webhook event details
 ---------------------
-Useful data is transfered in 
+Useful data is transfered in [Headers](#headers) and [Payload](#payload).
+The [Headers](#headers) have control information, the [Payload](#payload) is a JSON data structure with all the useful details for the notification.
+
 
 ### Headers
 
@@ -67,6 +69,8 @@ Useful data is transfered in
 
 ### Payload
 You can check the health-score-payload schema [here](https://gist.github.com/coulof/f5e17057d78ede39a7b66d818996fa53#file-health-score-payload-json)<i class="fab fa-github"></i>.
+
+TODO explain most important fields
 
 ```json
 {
