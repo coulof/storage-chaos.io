@@ -1,7 +1,7 @@
 ---
 layout: post
 title: CloudIQ Webhook to ServiceNow 
-desc: ・Utilisation des Webhooks avec CloudIQ pour s'int・
+desc: ・ Utilisation des Webhooks avec CloudIQ pour s'intégrer avec ServiceNow ・
 category: note
 tags: dell
 ---
