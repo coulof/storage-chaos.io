@@ -26,7 +26,7 @@ In this article you will learn how to use [CloudIQ webhooks](https://cloudiq.emc
 
 Webhook ? What webhook ?
 ========================
-To paraphrase [Wikipedia](https://en.wikipedia.org/wiki/Webhook)<i class="fab fa-wikipedia-w"></i> which paraphrases [Atlassian](https://developer.atlassian.com/server/jira/platform/webhooks/) a webhook is a user-defined callback over HTTP.
+To paraphrase [Wikipedia](https://en.wikipedia.org/wiki/Webhook)<i class="fab fa-wikipedia-w"></i> which paraphrases [Atlassian](https://developer.atlassian.com/server/jira/platform/webhooks/)<i class="fas fa-bookmark"></i> a webhook is a user-defined callback over HTTP.
 
 In other terms, it allows users to add a flow of new behavior or actions via an HTTP call. It is a popular way to have real-time updates with third-party applications.
 
@@ -165,7 +165,7 @@ The script below is equivalent to the *REDELIVER* button and allows you to modif
 The idea is to copy-paste the *Headers* from CloudIQ UI in a file, the same thing for the *Payload*; you can then tweak them at ease.
 {% gist f5e17057d78ede39a7b66d818996fa53 easy_post.sh %}
 
-If you want to trial & error with the webhook feature, another protip is to use [https://webhook.site/](https://webhook.site/)  as an endpoint. This free service, which has straightforward [terms & privacy](https://webhook.site/terms).
+If you want to trial & error with the webhook feature, another protip is to use [https://webhook.site/](https://webhook.site/)<i class="fas fa-bookmark"></i> as an endpoint. This free service, which has straightforward [terms & privacy](https://webhook.site/terms)<i class="fas fa-bookmark"></i>.
 
 What's next?
 ============
