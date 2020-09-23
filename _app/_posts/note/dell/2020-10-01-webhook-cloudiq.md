@@ -73,7 +73,7 @@ The [Headers](#headers) have control information; the [Payload](#payload) is a J
 ### Payload
 You can check the health-score-payload schema [here](https://gist.github.com/coulof/f5e17057d78ede39a7b66d818996fa53#file-health-score-payload-json)<i class="fab fa-github"></i>.
 
-Here below is a sample payload, these fields we will be use to create/close the ServiceNow incident with the proposed [Scripted REST API example](#what-does-this-code-do-).
+Below is a sample payload; these fields we will use to create/close the ServiceNow incident with the proposed [Scripted REST API example](#what-does-this-code-do-).
 A new notification will be in the attribute `newIssues` ; when a notification is cleared it will be in `resolvedIssues`. `resolvedIssues` contains the same data as when the issue appeared.
 
 ```json
@@ -107,34 +107,43 @@ ServiceNow Scripted REST API
 
 The reference documentation for Scripted REST API is available [here](https://docs.servicenow.com/bundle/paris-application-development/page/integrate/custom-web-services/concept/c_CustomWebServices.html)<i class="fas fa-ticket-alt"></i>.
 
-To create the scripted REST and handle the webhook there are few steps :
+To create the scripted REST and handle the webhook there, are few steps :
 1. Create a resource
 2. Add a request header to pass the header `x-ciq-event`
-3. Add the script to map CloudIQ attributes to ServiceNow ticket fields in the resource
+3. Add the script to map CloudIQ attributes to ServiceNow ticket fields in the resource.
 
-> ⚠ In the following example we are not verifying the signature given by `x-ciq-signature` header. Indeed CloudIQ sign the payload with an exact string that is posted. Within the Scripted REST we manipulate a JSON Object not a string. 
+> ⚠ In the following example, we are not verifying the signature given by `x-ciq-signature` header. Indeed CloudIQ signs the payload with an exact string that is posted. Within the Scripted REST we manipulate a JSON Object, not a string.
 
 
 {% gist f5e17057d78ede39a7b66d818996fa53 ciq_webhook.js %}
 
 ### What does this code do ?
-The above example script has the logic to map CloudIQ fields to ServiceNow incident parameters.
+The above example script has the logic to create and close the incident and maps CloudIQ fields to ServiceNow incident parameters.
 
-> Note that, at the moment of the publication, there is no identifier for to match a CloudIQ notification with a ServiceNow incident.
-> Therefore to be able to close a ticket we query them on the `description` and `short_description`. If it is an exact match we assume the two notifications relate to the same incident.
+The `urgency` level is set using the same threshold as CloudIQ green/orange/red.
 
-We are not mapping the `category` to ServiceNow categories as they represent different concept.
 
-Also, we are not creating any asset or CI in the CMDB.
+There is no identifier for matching a CloudIQ notification with a ServiceNow incident at the moment of the publication.
+Therefore to be able to close an incident, we query them on the `description` and `short_description`. If it is an exact match, we assume the two notifications relate to the same incident.
+
+We are not mapping the `category` to ServiceNow categories as they represent different concepts in each product.
+
+We are also not creating any asset or CI in the CMDB, but it will be subject to a future publication ;-).
+
+If you want to refine the proposed behavior, you can find more details on CloudIQ Webhook documentation (TODO put the links) and the [GlideRecord API doc](https://developer.servicenow.com/dev.do#!/reference/api/paris/server/no-namespace/c_GlideRecordScopedAPI)<i class="fas fa-ticket-alt"></i> to manipulate the incident.
 
 
 Configure CloudIQ Webhook
 -------------------------
-Once the Scripted REST 
-From the CloudIQ GUI under Admin > Webhooks > Add a webhook :
-* URL ; where a **HTTP POST** operation will be perform.
-* Secret ; is pass-phrase that can be used to verify the signature of the event and make sure it comes from CloudIQ. 
-* List of systems ; The systems for which the URL should be invoked when an event is triggered.
+Once the Scripted REST API is ready, it is time to configure [CloudIQ](https://cloudiq.emc.com/ui/index.html#/webhooks)<i class="fas fa-laptop-code"></i> to trigger the Webhook and call ServiceNow new API.
+
+From the CloudIQ GUI under Admin > Webhooks, you can click on the button *ADD WEBHOOK*.
+
+In the menu you will have to fill the fields:
+* *Name* ; to name your webhook
+* *Payload URL* ; where an **HTTP POST** operation will be performed.
+* *Secret* ; which is the pass-phrase that can be used to verify the event's signature and make sure it comes from CloudIQ.
+* *List of systems table* ; where you can select the systems for which the URL should be invoked when an event is triggered.
 
 
 Full process in video
@@ -146,15 +155,21 @@ Full process in video
 
 Testing
 -------
-It is possible to test the script works according to your needs by using ServiceNow [REST API explorer](https://developer.servicenow.com/dev.do#!/learn/learning-plans/orlando/technology_partner_program/app_store_learnv2_rest_orlando_introduction_to_the_rest_api_explorer)<i class="fas fa-ticket-alt"></i> where you can select the namespace for our new script and pass it, at least, the header `x-ciq-event` and the [Payload](#payload).
+It is possible to test the script works according to your needs by using ServiceNow [REST API explorer](https://developer.servicenow.com/dev.do#!/learn/learning-plans/orlando/technology_partner_program/app_store_learnv2_rest_orlando_introduction_to_the_rest_api_explorer)<i class="fas fa-ticket-alt"></i> to select the namespace for our new script and pass it, at least, the header `x-ciq-event` and the [Payload](#payload).
 
-Other option is to go in CloudIQ and redeliver an existing event like below : 
+Another option is to go in CloudIQ and redeliver an existing event like below:
 
 ![Image](assets/img/snow/redeliver.gif){: .size-small}
 
+The script below is equivalent to the *REDELIVER* button and allows you to modify the data you want to try-out.
+The idea is to copy-paste the *Headers* from CloudIQ UI in a file, the same thing for the *Payload*; you can then tweak them at ease.
+{% gist f5e17057d78ede39a7b66d818996fa53 easy_post.sh %}
+
+If you want to trial & error with the webhook feature, another protip is to use [https://webhook.site/](https://webhook.site/)  as an endpoint. This free service, which has straightforward [terms & privacy](https://webhook.site/terms).
+
 What's next?
 ============
-In the next article of this serie we will describe how to use CloudIQ webhooks with Serverless provider like AWS Lambda or Azure function.
+The next article of this series will describe how to use CloudIQ webhooks with Serverless providers like AWS Lambda or Azure function.
 
 <!-- TODO
 AWS Lambda integration
