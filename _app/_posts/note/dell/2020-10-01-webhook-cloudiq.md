@@ -12,7 +12,7 @@ In this article you will learn how to use [CloudIQ webhooks](https://cloudiq.emc
 - [TL;DR](#tldr)
 - [Webhook ? What webhook ?](#webhook--what-webhook-)
 - [ServiceNow Development resources](#servicenow-development-resources)
-- [From CloudIQ notification to ServiceNow incident](#from-cloudiq-notification-to-servicenow-incident)
+- [From CloudIQ health issue to ServiceNow incident](#from-cloudiq-health-issue-to-servicenow-incident)
   - [When is a webhook triggered?](#when-is-a-webhook-triggered)
   - [Webhook event details](#webhook-event-details)
     - [Headers](#headers)
@@ -31,25 +31,30 @@ To paraphrase [Wikipedia](https://en.wikipedia.org/wiki/Webhook)<i class="fab fa
 In other terms, it allows users to add a flow of new behavior or actions via an HTTP call. It is a popular way to have real-time updates with third-party applications.
 
 In the context of CloudIQ, you can use the webhook feature to notify 3rd party application of health issue on monitored systems like storage arrays, virtual machines, etc.
-At the time of this post publication, only a health event can trigger a webhook, but it will be extended to other types of events in later releases.
+At the time of this post publication, only a health issue can trigger a webhook, but it will be extended to other types of events in later releases.
 
 ServiceNow Development resources
 ================================
 ServiceNow offers tons of resources to learn and try ServiceNow features on [developer.servicenow.com](https://developer.servicenow.com/dev.do)<i class="fas fa-ticket-alt"></i>.
 
-One of the most outstanding features is to spin an on-demand instance with a release of your choice and sample data. The following tutorial has been implemented and tested with on-demand instances.
+One of the most outstanding features is to spin an on-demand instance with a release of your choice and sample data. It is free to create an account, there is no credit card or personal information requested ; just create an account and you can launch an environment.
 
+The following tutorial has been implemented and tested with on-demand instances.
 
-From CloudIQ notification to ServiceNow incident
+From CloudIQ health issue to ServiceNow incident
 ================================================
-In this chapter, we will present how to integrate CloudIQ with ServiceNow. The objective is to create a ServiceNow incident from CloudIQ notification.
+This chapter will present the mechanisms and code to create a ServiceNow incident from CloudIQ health issue notification.
 
-Multiple options have been explored for that prototype (API routing with Sinatra, AWS Lambda) ; the easiest and most relevant solution for ServiceNow is to use the Scripted REST API feature.
+[Incident Management](https://docs.servicenow.com/bundle/paris-it-service-management/page/product/incident-management/concept/c_IncidentManagement.html)<i class="fas fa-ticket-alt"></i> is one of the many ITIL processes that can be orchestrated with ServiceNow. The incident table is the natural destination for CloudIQ health issue.
+
+To keep things simple, we are not creating an asset or CI in the CMDB, but it will be subject to a future publication ;-).  It means that the incident will have the name of the affected system in the description but that asset won’t be used in other processes like SLA management, CI lifecycle, etc.SLA management, CI lifecycle, etc.
+
+Multiple options have been explored for that prototype (API routing with Sinatra, AWS Lambda) ; the easiest and most relevant solution to create the ServiceNow incident is to use the Scripted REST API feature.
 
 
 When is a webhook triggered?
 ----------------------------
-At the time of the publication, a notification is triggered on health score change.
+At the time of the publication, a notification is triggered on health issue change.
 
 
 Webhook event details
@@ -78,8 +83,8 @@ A new notification will be in the attribute `newIssues` ; when a notification is
 
 ```json
 {
-  "systemDisplayIdentifier": "APM00175106686",
-  "systemName": "APM00175106686",
+  "systemDisplayIdentifier": "APM00000000000",
+  "systemName": "APM00000000000",
   "systemModel": "Unity 450F",
   "timestamp": 1594138375970,
   "timestampIso8601": "2020-07-07T16:12Z",
@@ -88,13 +93,13 @@ A new notification will be in the attribute `newIssues` ; when a notification is
   "resolvedIssues": [
     {
       "impact": -6,
-      "description": "Host 'lglac238.lss.emc.com' is not logged in to both SPs; this host will lose connectivity in the event of failover.",
+      "description": "Host 'lglxxxx.emc.com' is not logged in to both SPs; this host will lose connectivity in the event of failover.",
       "resolution": "This host does not have logged-in paths to both SPA and SPB.  Review your connectivity to ensure that all hosts have a connection to both SPs to ensure High Availability.",
       "ruleId": "HOST_CONNECTIVITY_RULE",
       "category": "CONFIGURATION",
       "impactedObjects": [
         {
-          "id": "APM00175106686__HOST__Host_57"
+          "id": "APM00000000000__HOST__Host_57"
         }
       ]
     }
@@ -123,12 +128,10 @@ The above example script has the logic to create and close the incident and maps
 The `urgency` level is set using the same threshold as CloudIQ green/orange/red.
 
 
-There is no identifier for matching a CloudIQ notification with a ServiceNow incident at the moment of the publication.
-Therefore to be able to close an incident, we query them on the `description` and `short_description`. If it is an exact match, we assume the two notifications relate to the same incident.
+There is no identifier for matching a CloudIQ health issue with a ServiceNow incident at the moment of the publication.
+Therefore to be able to close an incident, we query them on the `description` and `short_description`. If it is an exact match, we assume the two events relate to the same incident.
 
 We are not mapping the `category` to ServiceNow categories as they represent different concepts in each product.
-
-We are also not creating any asset or CI in the CMDB, but it will be subject to a future publication ;-).
 
 If you want to refine the proposed behavior, you can find more details on CloudIQ Webhook documentation (TODO put the links) and the [GlideRecord API doc](https://developer.servicenow.com/dev.do#!/reference/api/paris/server/no-namespace/c_GlideRecordScopedAPI)<i class="fas fa-ticket-alt"></i> to manipulate the incident.
 
@@ -165,7 +168,9 @@ The script below is equivalent to the *REDELIVER* button and allows you to modif
 The idea is to copy-paste the *Headers* from CloudIQ UI in a file, the same thing for the *Payload*; you can then tweak them at ease.
 {% gist f5e17057d78ede39a7b66d818996fa53 easy_post.sh %}
 
-If you want to trial & error with the webhook feature, another protip is to use [https://webhook.site/](https://webhook.site/)<i class="fas fa-bookmark"></i> as an endpoint. This free service, which has straightforward [terms & privacy](https://webhook.site/terms)<i class="fas fa-bookmark"></i>.
+If you want to trial & error with the webhook feature, another protip is to use [https://webhook.site/](https://webhook.site/)<i class="fas fa-bookmark"></i> as an endpoint. This is a free service, which has straightforward [terms & privacy](https://webhook.site/terms)<i class="fas fa-bookmark"></i>.
+
+Finally, once a Scripted REST API is created, we can call it with [REST API Explorer](https://developer.servicenow.com/dev.do#!/learn/learning-plans/paris/servicenow_application_developer/app_store_learnv2_rest_paris_introduction_to_the_rest_api_explorer)<i class="fas fa-ticket-alt"></i> using the same *Headers* and *Payload* CloudIQ gives. You can have an IDE-like experience in conjunction with the debugger from the resource code editor, which you can launch by clicking on that icon: ![alt text](assets/img/snow/debug_js.gifx){: .no-resize}
 
 What's next?
 ============
