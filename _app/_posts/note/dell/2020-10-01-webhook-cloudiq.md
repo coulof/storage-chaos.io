@@ -133,7 +133,7 @@ Therefore to be able to close an incident, we query them on the `description` an
 
 We are not mapping the `category` to ServiceNow categories as they represent different concepts in each product.
 
-If you want to refine the proposed behavior, you can find more details on CloudIQ Webhook documentation (TODO put the links) and the [GlideRecord API doc](https://developer.servicenow.com/dev.do#!/reference/api/paris/server/no-namespace/c_GlideRecordScopedAPI)<i class="fas fa-ticket-alt"></i> to manipulate the incident.
+If you want to refine the proposed behavior, you can find more details on CloudIQ Webhook documentation (link to be given) and the [GlideRecord API doc](https://developer.servicenow.com/dev.do#!/reference/api/paris/server/no-namespace/c_GlideRecordScopedAPI)<i class="fas fa-ticket-alt"></i> to manipulate the incident.
 
 
 Configure CloudIQ Webhook
