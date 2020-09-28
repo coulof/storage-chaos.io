@@ -4,14 +4,6 @@ title: SRM Reports Cloud moves to GitHub
 desc: ・ Le site srmreports.emc.com migre sous GitHub ・
 category: news
 tags: news
-scheme-text: "#000"
-scheme-link: "#FF9F05"
-scheme-hover: "#FF9F05"
-scheme-code: "#FF9F05"
-scheme-hero-text: "#FF9F05"
-css: |
-  .post-content a { color: #FF9F05; }
-  .fa, .fab, .fas { color: #FF9F05; }
 ---
 Three of years ago the CSE team of Dell launched [https://srmreports.emc.com/](https://srmreports.emc.com/), a website dedicated to share custom reports [Dell EMC Storage Resource Manager](https://www.delltechnologies.com/en-us/storage/storage-resource-manager.htm).
 
