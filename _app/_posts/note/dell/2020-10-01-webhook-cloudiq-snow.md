@@ -148,6 +148,7 @@ In the menu you will have to fill the fields:
 * *Secret* ; which is the pass-phrase that can be used to verify the event's signature and make sure it comes from CloudIQ.
 * *List of systems table* ; where you can select the systems for which the URL should be invoked when an event is triggered.
 
+> At the time of that post, CloudIQ triggers health score changes for storage arrays and Connectrix switches ; not virtual machines.
 
 Full process in video
 ---------------------
