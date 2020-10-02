@@ -15,6 +15,11 @@ In this article you will learn how to use [CloudIQ webhooks](https://cloudiq.emc
 - [Slack integration](#slack-integration)
   - [Slack app creation](#slack-app-creation)
   - [Google Cloud Functions](#google-cloud-functions)
+    - [slack_notification](#slack_notification)
+    - [verify_signature](#verify_signature)
+    - [ciq_fields_to_slack_message](#ciq_fields_to_slack_message)
+    - [Local try](#local-try)
+    - [Deployment time !](#deployment-time-)
 - [Teams](#teams)
   - [Teams connector creation](#teams-connector-creation)
   - [AWS Lambda](#aws-lambda)
@@ -65,15 +70,132 @@ The last step is to copy the URL to be used:
 ![[approuved]](assets/img/slack/6.png){: .no-resize.center}
 
 ## Google Cloud Functions
-With Slack App ready we can now start t
-Compute > Cloud Functions
-> <i class="fas fa-gem" style="color:#CC342D"></i> tip of the day: if you need to relaunch the command everytime you save a file you use [rerun](https://github.com/alexch/rerun )<i class="fab fa-github"></i> with:
-> `rerun -p *.py -- functions-framework --target slack_notification`
+With Slack App ready, we can start to write the code to process the data. There are 3 main functions: 
+1. [slack_notification](#slack_notification) ; which is the entrypoint function to be call on HTTP POST to the [Cloud function trigger URL](https://cloud.google.com/functions/docs/calling/http#functions-calling-http-python) <i class="fab fa-google"></i>
+2. [verify_signature](#verify_signature) ; which has the algorithm to verify the message does come from CloudIQ
+3. [ciq_fields_to_slack_message](#ciq_fields_to_slack_message) ; which converts the CloudIQ event into a Slack message
+
+
+### slack_notification
+That first function will do several things: 
+1. Process the options we want to pass to the function with environment variables. Do we want to check the event signature ? What is the secret ? What is the Slack App URL ?
+2. It will check the event is from a know type `ping` or `health-score-change` ; if not we reply the proper HTTP 4XX code
+3. We will call the function to process the data ; that is to say check the signature (more details in the next chapter) and map the CloudIQ fields and push the newly constructed message to Slack
+
+```python
+def slack_notification(request):
+    try:
+        check_signature = bool(os.environ['CHECK_SIGNATURE'])
+    except KeyError:
+        check_signature = False
+    try:
+        shared_secret = os.environ['SHARED_SECRET']
+    except KeyError:
+        shared_secret = 'test'
+    try:
+        slack_app_url = os.environ['SLACK_APP_URL']
+    except KeyError:
+        slack_app_url = ''
+    request_json = request.get_json()
+
+    if request.headers['x-ciq-event'] == 'ping':
+        return 'pong', 200
+    elif request.headers['x-ciq-event'] == 'health-score-change':
+        if check_signature:
+            if request.headers['x-ciq-signature']:
+                if not verify_signature(request.data, request.headers['x-ciq-signature'].removeprefix('SHA-256='), shared_secret):
+                    return 'Wrong signature', 412
+            else:
+                return 'Missing signature', 412
+        return ciq_fields_to_slack_message(request_json, slack_app_url)
+    else:
+        return 'unknown or missing x-ciq-event', 406
+```
+
+### verify_signature
+Like described in the [headers chapter]({% post_url note/dell/2020-10-01-webhook-cloudiq-snow %}#headers)<i class="fas fa-expand-arrows-alt"></i> of our previous article, the header `x-ciq-signature` contains a secure hash generated from the shared secret and the payload. If you have an exact match you can assume the event comes from CloudIQ.
+
+```python
+def verify_signature(data, hmac_header, shared_secret):
+    calculated_signature = base64.b64encode(
+        hmac.new(bytes(shared_secret, 'utf-8'),
+                 data,
+                 digestmod=hashlib.sha256).digest())
+    if calculated_signature == hmac_header:
+        return True
+    else:
+        return False
+```
+
+### ciq_fields_to_slack_message
+That function is where magic happens ! It will process the [CloudIQ payload]({% post_url note/dell/2020-10-01-webhook-cloudiq-snow %}#payload)<i class="fas fa-expand-arrows-alt"></i>, craft the message and post it to the `slack_app_url` we during from the [Slack app creation](#slack-app-creation)
+
+To add a bit of pep to our Slack message, I used [quickchart.io](https://quickchart.io/gallery/)<i class="fas fa-chart-bar"></i> service the generate an image of a colored gauge with Health Score. This service is just like Google Chart API circa 2010, it free of charge, Javascript free and has tons of options.
+{{
+```python
+def ciq_fields_to_slack_message(data_json, slack_app_url):
+    slack_headers = {'Content-type': 'application/json'}
+
+    color = 'green'
+    if (data_json['currentScore'] < 95 and data_json['currentScore']>70):
+        color = 'orange'
+    elif data_json['currentScore']<=70:
+        color = 'red'
+    gauge_img = "https://quickchart.io/chart?c={{type:'radialGauge',data:{{datasets:[{{data:[{}],backgroundColor:'{}'}}]}}}}".format(data_json['currentScore'], color)
+
+    slack_payload = """{{
+    "text": "Health issue on {} !",
+    "blocks": [
+        {{
+            "type": "section",
+            "text": {{
+                "type": "mrkdwn",
+                "text": "Health issue update on *{}* of category *{}* was received at {}."
+            }}
+        }},
+        {{
+            "type": "section",
+            "block_id": "section567",
+            "text": {{
+                "type": "mrkdwn",
+                "text": "Description is: {}\nResolution is: {}\nImpact is: {}"
+            }},
+            "accessory": {{
+                "type": "image",
+                "image_url": "{}",
+                "alt_text": "Alert"
+            }}
+        }}
+    ]}}""".format({data_json["systemName"]}, \
+        data_json["systemName"], data_json["newIssues"][0]["category"], data_json["timestampIso8601"], \
+        data_json["newIssues"][0]["description"], data_json["newIssues"][0]["resolution"], data_json["newIssues"][0]["impact"], \
+        gauge_img)
+
+    slack_response = requests.post(slack_app_url, headers=slack_headers, data=slack_payload)
+    return slack_response.text, slack_response.status_code
+```
+}}
+### Local try
+Google Cloud Functions allows you to try your code locally without using the GCP console at all.
+
+To run the function locally you need to first install the utility with : ```pip install functions-framework```
+
+> Ruby<i class="fas fa-gem" style="color:#CC342D"></i> tip of the day: I quite often use the tool [rerun](https://github.com/alexch/rerun )<i class="fab fa-github"></i>.
+> Everytime there is a file change it will relaunch the command.
+
+Now that our code is ready we can launch it with: `rerun -p *.py -- functions-framework --target slack_notification` and test it with the [easy_post.sh](https://gist.github.com/coulof/f5e17057d78ede39a7b66d818996fa53#file-easy_post-sh) script.
+
+
+### Deployment time !
+With our code ready we can deploy it. GCP offers to deploy a function from `gcloud` command or the console. You can learn more about it in [this article](https://cloud.google.com/functions/docs/deploying)
+
+The video below, shows all the steps to how to deploy our `cloudiq-webhook` function and add the endpoint in CloudIQ:
 
 <video controls preload='metadata' onclick='(function(el){ if(el.paused) el.play(); else el.pause() })(this)'>
-  <source src='assets/img/slack/demo.mp4' type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+  <source src='assets/img/gcp_functions/demo.mp4' type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
 </video>
 
+<i class="fas fa-gem" style="color:#CC342D"></i> 
 
 # Teams
 ## Teams connector creation
