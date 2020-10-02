@@ -185,6 +185,8 @@ To run the function locally, you need to first install the utility with : ```pip
 
 Now that our code is ready we can launch it with: `rerun -p *.py -- functions-framework --target slack_notification` and test it with the [easy_post.sh](https://gist.github.com/coulof/f5e17057d78ede39a7b66d818996fa53#file-easy_post-sh) script.
 
+If everything works as expected you should see a message like this in your channel:
+![[slack message]](assets/img/slack/7.png){: .no-resize.center}
 
 ### Deployment time !
 With our code ready, we can deploy it. GCP offers to deploy a function from `gcloud` command or the console. You can learn more about it in [this article](https://cloud.google.com/functions/docs/deploying)
