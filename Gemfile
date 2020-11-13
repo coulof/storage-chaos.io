@@ -11,4 +11,5 @@ group :jekyll_plugins do
   gem "match_regex"
   gem 'jekyll-seo-tag'
   gem 'jekyll-gist'
+  gem 'jekyll-fa-icons'
 end
