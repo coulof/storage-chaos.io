@@ -50,7 +50,7 @@ For Kubernetes vanilla, you have to deploy the common snapshotter manually. The 
 ## Volume Cloning
 Volume cloning is now available for every driver, but PowerFlex (that feature is on the roadmap).
 
-It never has been easier [to spin a new environement from the production](({% post_url {% post_url note/dell/2020-05-29-gitlab-powermax %})).
+It never has been easier [to spin a new environement from the production](({% post_url note/dell/2020-05-29-gitlab-powermax %})).
 
 ```yaml
 apiVersion: v1

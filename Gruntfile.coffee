@@ -676,6 +676,10 @@ module.exports = (grunt) ->
     "amsf-func-postupdate"
   ]
 
+  grunt.registerTask "update-deps", "Update Ruby and JS dependencies", [
+    "shell:amsf__core__update_deps"
+  ]
+
   grunt.registerTask "init", "Initialize new project", [
     "amsf-func-mkdir"
     "theme-add"

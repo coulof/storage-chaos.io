@@ -65,6 +65,7 @@ vxflexos          vxflexos-node                        1         6d22h
 ```
 
 ## Patch driver deployment
+{% raw %}
 ```
 spec:
   template:
@@ -86,6 +87,7 @@ spec:
         - name: driver
           command: ["bash", "/vault/secrets/custom_entrypoint.sh"]
 ```
+{% endraw %}
 
 ```
  kubectl patch statefulsets.apps -n vxflexos --patch "$(cat patch-inject-credentials-entrypoint.yaml)" vxflexos-controler
