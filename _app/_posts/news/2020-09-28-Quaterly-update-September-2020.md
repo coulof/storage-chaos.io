@@ -4,14 +4,6 @@ title: CSI drivers Volume expansion and beta Snapshot support update !
 desc: ・ Mise à jour des drivers CSI pour PowerMax, PowerScale, Unity, & PowerFlex ・
 category: news
 tags: news
-scheme-text: "#000"
-scheme-link: "#FF9F05"
-scheme-hover: "#FF9F05"
-scheme-code: "#FF9F05"
-scheme-hero-text: "#FF9F05"
-css: |
-  .post-content a { color: #FF9F05; }
-  .fa, .fab, .fas { color: #FF9F05; }
 ---
 The quaterly update for Dell CSI Driver is there !
 - [New features](#new-features)
