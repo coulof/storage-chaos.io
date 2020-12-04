@@ -14,7 +14,6 @@
    id="svg146"
    sodipodi:docname="anthos-header.svg"
    inkscape:version="1.0.1 (3bc2e813f5, 2020-09-07)">
-  <title>Dell Technologies ❤ Google</title>
   <metadata
      id="metadata152">
     <rdf:RDF>
@@ -82,13 +81,13 @@
   </g>
   <text
      xml:space="preserve"
-     style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:96px;line-height:1.25;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans Bold'"
-     x="383.48352"
-     y="226.77066"
+     style="font-size:96px;line-height:1.25;font-family:'Victor Mono';-inkscape-font-specification:'Victor Mono'"
+     x="394.90225"
+     y="242.29039"
      id="text312"><tspan
        id="tspan310"
-       x="383.48352"
-       y="226.77066"
-       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:96px;font-family:'DejaVu Sans';-inkscape-font-specification:'DejaVu Sans Bold'"
-       sodipodi:role="line">+</tspan></text>
+       x="394.90225"
+       y="242.29039"
+       sodipodi:role="line"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:96px;font-family:'JetBrains Mono';-inkscape-font-specification:'JetBrains Mono Bold'">+</tspan></text>
 </svg>
