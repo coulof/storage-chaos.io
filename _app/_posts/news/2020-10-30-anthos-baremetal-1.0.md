@@ -30,7 +30,7 @@ The partnership between Dell Technologies and Google to support Anthos as an on-
 # Anthos 1.5
 First let us talk about Anthos 1.5 that runs on top of VMware hypervisor. Dell is a storage and platform partner since the version 1.1 and it continues !
 
-Both drivers ([csi-powermax](https://github.com/dell/csi-powermax){% fai %} and [csi-powerstore](https://github.com/dell/csi-powerstore){% fai %} are qualified for iSCSI.
+Both drivers [csi-powermax](https://github.com/dell/csi-powermax){% fai %} and [csi-powerstore](https://github.com/dell/csi-powerstore){% fai %} are qualified for iSCSI.
 
 To ensure the iSCSI daemon is started, you can use the following `DaemonSet` to take care of it :
 ```
@@ -80,7 +80,12 @@ During the qualification process I had to juggle with at least 3 different versi
 
 Being sick of doing symlinks anytime I needed to change version, I wrote an [asdf](https://github.com/asdf-vm/asdf){%fai%} plugin to list the available versions, install them, and attach an Anthos bare metal configuration to a specific version.
 
-You can install it with `asdf plugin-add bmctl git@eos2git.cec.lab.emc.com:coulof/asdf-bmctl.git`, list the versions with `asdf list-all bmctl` install them with `asdf install bmctl 1.6.0` and then you can set your version locally `asdf local bmctl 1.6.0` or globally `asdf global bmctl 1.6.0`.
+You can :
+* install it with `asdf plugin-add bmctl git@eos2git.cec.lab.emc.com:coulof/asdf-bmctl.git`
+* list the versions with `asdf list-all bmctl` 
+* install them with `asdf install bmctl 1.6.0` 
+* and then you can set your version locally `asdf local bmctl 1.6.0` 
+* or globally `asdf global bmctl 1.6.0`.
 
 # Go further
 If you need a demo or have any question on Dell CSI drivers with Anthos reach out the [Dell container community website](https://www.dell.com/community/Containers/bd-p/Containers){%fai dell%}
