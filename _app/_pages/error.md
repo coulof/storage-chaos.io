@@ -12,3 +12,4 @@ css: |
 ---
 
 <p>The requested URL was not found on this server.</p>
+<p>I’m sorry, you can close this tab now.</p>

@@ -28,7 +28,11 @@
 // EXAMPLE: amsf.github.io custom appearance
 :root {
   --font-size: 1.0vw;
+  --fontstack-sans-serif: "Helvetica Neue", "Segoe UI", sans-serif;
+  --code-color-h: calc(var(--link-color-h) + 10);
+  --code-color-s: calc(var(--link-color-s) * .2 + 40%);
 }
+
 .content header {
   --header-height: 10vh;
   margin-bottom: 6vmin;

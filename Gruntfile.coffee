@@ -10,6 +10,7 @@ module.exports = (grunt) ->
     "bump-commit": "grunt-bump"
     "bump-only": "grunt-bump"
     gitclone: "grunt-git"
+    postcss: "@lodder/grunt-postcss"
     replace: "grunt-text-replace"
 
   # Track tasks load time
@@ -674,10 +675,6 @@ module.exports = (grunt) ->
     "shell:amsf__core__update_deps"
     "replace:amsf__core__update_version"
     "amsf-func-postupdate"
-  ]
-
-  grunt.registerTask "update-deps", "Update Ruby and JS dependencies", [
-    "shell:amsf__core__update_deps"
   ]
 
   grunt.registerTask "init", "Initialize new project", [
