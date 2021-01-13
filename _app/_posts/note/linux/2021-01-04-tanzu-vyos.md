@@ -74,6 +74,23 @@ Below are the NICs configuration you can edit then apply with a `systemctl resta
 Now the ICMP echo reply goes through the same route and responds :
 ![Ping success](assets/img/tanzu/tanzu_ping.png){: .size-small}
 
+## DNS
+Tanzu nodes need to be able to resolve the DNS names of each VMs on the private networks.
+
+VyOS does not come with DNS service. So I went with [dnsmasq](https://wiki.archlinux.org/index.php/dnsmasq) on the Load-Balancer component.
+
+VMware's HAProxy runs on PhotonOS which uses rpm packages. To install dnsmasq run : `yum install dnsmasq`.
+
+The `dnsmasq.conf` config is straight forward ; it enforces to listen on the workload network (line 1 & 2), uses the entries in `/etc/hosts` for the name resolution (line 3), does not forward the requests on hosts from the private network (line 4) and log the queries (line 5):
+{% gist baf97ca912d46f6e55a6379088297b8f dnsmasq.conf %}
+
+
+I used a [small ruby script](https://gist.githubusercontent.com/coulof/baf97ca912d46f6e55a6379088297b8f/raw/2bd9eb99add69922c340bab47deadbc0210dadd1/cook-etc-hosts.rb){% fai %} to create the full range of `/etc/hosts` entries :
+
+```
+ruby cook-etc-hosts.rb > hosts
+ruby cook-etc-hosts.rb 10.0.1. tnz-workload- >> hosts
+```
 
 Conclusion
 ==========
