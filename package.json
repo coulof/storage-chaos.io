@@ -66,5 +66,8 @@
     ">0.2%",
     "not dead",
     "not op_mini all"
-  ]
+  ],
+  "dependencies": {
+    "yarn": "^1.22.10"
+  }
 }
