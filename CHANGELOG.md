@@ -1,3 +1,36 @@
+<a name="2.0.22"></a>
+## [2.0.22](https://github.com/sparanoid/almace-scaffolding/compare/v2.0.21...v2.0.22) (2021-10-02)
+
+
+### Features
+
+* add docker guide ([8e5e8d1](https://github.com/sparanoid/almace-scaffolding/commit/8e5e8d1))
+* add github docker build actions ([2d5208b](https://github.com/sparanoid/almace-scaffolding/commit/2d5208b))
+* basic docker support ([5fb1b7a](https://github.com/sparanoid/almace-scaffolding/commit/5fb1b7a))
+* unify docker image name ([1be65be](https://github.com/sparanoid/almace-scaffolding/commit/1be65be))
+* **grunt:** avoid removing the whole dist dir for docker compatibility ([6180cfd](https://github.com/sparanoid/almace-scaffolding/commit/6180cfd))
+* migrate to new syntax for dart-sass ([af5f1d0](https://github.com/sparanoid/almace-scaffolding/commit/af5f1d0))
+
+
+
+<a name="2.0.21"></a>
+## [2.0.21](https://github.com/sparanoid/almace-scaffolding/compare/v2.0.20...v2.0.21) (2021-05-03)
+
+
+
+<a name="2.0.20"></a>
+## [2.0.20](https://github.com/sparanoid/almace-scaffolding/compare/v2.0.19...v2.0.20) (2021-05-03)
+
+
+### Features
+
+* compatible with ruby 3.0.0 ([b64194b](https://github.com/sparanoid/almace-scaffolding/commit/b64194b))
+* update deps ([32418d5](https://github.com/sparanoid/almace-scaffolding/commit/32418d5))
+* update docs for cloudflare pages ([00a8f5a](https://github.com/sparanoid/almace-scaffolding/commit/00a8f5a))
+* update ruby version for ci ([4f2c6a0](https://github.com/sparanoid/almace-scaffolding/commit/4f2c6a0))
+
+
+
 <a name="2.0.19"></a>
 ## [2.0.19](https://github.com/sparanoid/almace-scaffolding/compare/v2.0.18...v2.0.19) (2020-12-14)
 
