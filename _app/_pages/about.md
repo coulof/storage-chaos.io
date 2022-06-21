@@ -45,7 +45,7 @@ Colophon
 
 Disclaimer
 ==========
-Opinions are my own and not the views of my employer.
+Opinions are my own and not the views of my employer aka **#iworkfordell**.
 
 Credits
 =======
