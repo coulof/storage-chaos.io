@@ -23,14 +23,14 @@ The quarterly update for Dell CSI Drivers & [Dell Container Storage Modules (CSM
   - [`fsGroupPolicy` support](#fsgrouppolicy-support)
   - [Standalone Helm install](#standalone-helm-install)
   - [Volume Health Monitoring support](#volume-health-monitoring-support)
-  - [Fully opensource!](#fully-opensource)
+  - [Pave the road for full opensource!](#pave-the-road-for-full-opensource)
   - [Google Anthos 1.9](#google-anthos-19)
   - [NFSv4 POSIX and ACL support{% fai linux %}](#nfsv4-posix-and-acl-support-fai-linux-)
 - [Useful links](#useful-links)
 
 # CSM Features
 ## New CSM operator!
-The [Dell Container Storage Modules (CSM)](https://github.com/dell/csm){% fai gh %} are modules that aim to add data service and features that are not in the scope of the CSI specification today. With an ever-growing ecosystem and added features, the deployment of a driver and affiliated  modules needs to be [carefully studied before beginning the deployment](https://dell.github.io/csm-docs/docs/faq/#is-the-container-storage-module-xyz-available-for-my-array){% fai dell %}.
+The [Dell Container Storage Modules (CSM)](https://github.com/dell/csm){% fai gh %} are modules that aim to add data services and features that are not in the scope of the CSI specification today. With an ever-growing ecosystem and added features, the deployment of a driver and affiliated  modules needs to be [carefully studied before beginning the deployment](https://dell.github.io/csm-docs/docs/faq/#is-the-container-storage-module-xyz-available-for-my-array){% fai dell %}.
 
 The new operator goals are to :
 * Be a one-stop-shop for all Dell CSI driver and Container Storage Modules deployment
@@ -38,7 +38,7 @@ The new operator goals are to :
 * Leverage the Operator framework to give a clear status on the deployment of the resources
 * Be certified by RedHat Openshift
 
-In the short/middle term, the CSM Operator will deprecate the experimental CSI Installer.
+In the short/middle term, the CSM Operator will deprecate the experimental CSM Installer.
 
 ## Replication support with PowerScale
 For disaster recovery protection, PowerScale implements the data replication between appliances via the feature named [SyncIQ](https://www.delltechnologies.com/asset/en-us/products/storage/industry-market/h8224-replication-isilon-synciq-wp.pdf).
@@ -92,8 +92,10 @@ The metrics will flow natively in [popular dashboards](https://grafana.com/grafa
 ![Image](assets/img/csi_volume_health.png){: .size-small}
 
 
-## Fully opensource!
-Every Dell Drivers and dependencies like [gopowerstore](https://github.com/dell/gopowerstore){% fai gh %}, [gobrick](https://github.com/dell/gofsutil){% fai gh %}, and [more](https://github.com/orgs/dell/repositories?language=&q=go&sort=&type=all){% fai gh %} are now fully open-sourced.
+## Pave the road for full opensource!
+Every Dell Drivers and dependencies like [gopowerstore](https://github.com/dell/gopowerstore){% fai gh %}, [gobrick](https://github.com/dell/gofsutil){% fai gh %}, and [more](https://github.com/orgs/dell/repositories?language=&q=go&sort=&type=all){% fai gh %} are now all on Github and will be fully open-sourced.
+
+The umbrella project is and remains [https://github.com/dell/csm](https://github.com/dell/csm){% fai gh %}, from which you can open tickets, see the roadmap, etc.
 
 ## Google Anthos 1.9
 The [partnership with Google](https://cloud.google.com/anthos/docs/resources/partner-storage#dell){% fai fa-brands fa-google %} continues, and the latest CSI drivers for PowerScale & PowerStore support [Anthos v1.9](https://cloud.google.com/anthos/docs/setup/on-premises){% fai fa-brands fa-google %}.
