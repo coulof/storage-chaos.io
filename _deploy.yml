@@ -21,7 +21,7 @@ rsync:
   default:
     user: root
     port: 22
-    host: lglbx122.lss.emc.com
+    host: enttme1191.hop.lab.emc.com
     dest: /usr/share/nginx/html
     # Extra rsync parameters
     # I use `--exclude` here to prevent additional files from being deleted on

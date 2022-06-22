@@ -3,7 +3,7 @@
 module.exports = (grunt) ->
 
   # Load Sass deps
-  sass = require('node-sass')
+  sass = require('sass')
 
   # Load all grunt tasks
   require("jit-grunt") grunt,
@@ -148,7 +148,6 @@ module.exports = (grunt) ->
 
       serve:
         options:
-          outputStyle: "nested"
           sourceMapContents: true
           sourceMapEmbed: true
 
@@ -543,7 +542,7 @@ module.exports = (grunt) ->
       main:
         src: [
           ".tmp"
-          "<%= config.dist %>"
+          "<%= config.dist %>/*"
           "<%= config.app %>/.jekyll-metadata"
           "<%= amsf.theme.assets %>/css/"
           "<%= amsf.theme.assets %>/js/"

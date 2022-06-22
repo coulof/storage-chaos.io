@@ -7,14 +7,6 @@ tags: news
 heading-img: svg/anthos-header.svg
 heading-img-local: true
 heading-img-width: 400
-scheme-text: "#000"
-scheme-link: "#FF9F05"
-scheme-hover: "#FF9F05"
-scheme-code: "#FF9F05"
-scheme-hero-text: "#FF9F05"
-css: |
-  .post-content a { color: #FF9F05; }
-  .fa, .fab, .fas { color: #FF9F05; }
 ---
 The partnership between Dell Technologies and Google to support Anthos as an on-prem/hybrid Kubernetes platform tightens and expands.
 
