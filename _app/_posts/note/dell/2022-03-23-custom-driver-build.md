@@ -52,7 +52,7 @@ The next step is to obtain the library we want to patch.
 `gocsi` and every other open-source component maintained for Dell CSI are available on https://github.com/dell.
 
 Picture below shows how to fork the repository on your private github.
-![Image](github_fork_dell_gocsi.png){: .size-small}
+![Image](assets/img/github_fork_dell_gocsi.png){: .size-small}
 
 Now we can get the library with:
 ```shell
