@@ -50,7 +50,7 @@ systemctl --user status cache-builder.service
 Conclusion
 ==========
 
-The `cache_builder` from `kubectl-fzf`, `fzf` itself & [systemd](https://systemd.io/) {%fai fa-solid fa-wand-magic-sparkles %} !
+The `cache_builder` from `kubectl-fzf`, `fzf` itself & [systemd](https://systemd.io/) are {%fai fa-solid fa-wand-magic-sparkles %} !
 
 There is still plenty to tune in each of these modules like & non-exclusively :
 * [blocklist in the cache](https://github.com/bonnefoa/kubectl-fzf#configuration){% fai %}
