@@ -3,14 +3,6 @@ layout: post
 title: Dell Container Storage Modules 1.3 release
 category: news
 tags: news
-scheme-text: "#000"
-scheme-link: "#FF9F05"
-scheme-hover: "#FF9F05"
-scheme-code: "#FF9F05"
-scheme-hero-text: "#FF9F05"
-css: |
-  .post-content a { color: #FF9F05; }
-  .fa, .fab, .fas { color: #FF9F05; }
 ---
 
 The quarterly update for Dell CSI Drivers & [Dell Container Storage Modules (CSM)](https://github.com/dell/csm) is there !
