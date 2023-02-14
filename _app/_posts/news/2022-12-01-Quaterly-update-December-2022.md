@@ -19,10 +19,12 @@ The official changelog can be consulted on the [CHANGELOG directory of the CSM r
 
 - [CSM Features](#csm-features)
   - [CSM Operator](#csm-operator)
+  - [(tech-preview) CSM Application mobility](#tech-preview-csm-application-mobility)
 - [CSI features](#csi-features)
   - [CSI PowerMax](#csi-powermax)
   - [CSI PowerScale](#csi-powerscale)
   - [CSI PowerStore](#csi-powerstore)
+  - [CSI PowerFlex](#csi-powerflex)
 - [Useful links](#useful-links)
 
 # CSM Features
@@ -31,6 +33,9 @@ The CSM Operator, which is still in tech-preview, allows the management to CSI d
 
 CSM 1.5 comes with the support for PowerFlex CSI Driver, the Authorization Proxy Server and the Observability for PowerFlex & PowerScale.
 
+## (tech-preview) CSM Application mobility
+Also, and for the first time on that channel a live demo of the CSM Application Mobility:
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ZpoMOJ6ajJU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 # CSI features
 
 This release gives for every driver the support of:
@@ -50,10 +55,16 @@ This release gives for every driver the support of:
 * NVMe-over-FC is now supported ; note that the more popular NVMe-over-TCP wass already supported since the driver version 2.2.0
 * VolumeGroupSnapshot Support to be able to snap multiple PV at once
 
+## CSI PowerFlex
+* Support for QoS
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/0PC6UfQr4MA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
 # Useful links
 
 For more details you can :
-* Watch CSM demos on our VP Youtube channel : [https://www.youtube.com/user/itzikreich/](https://www.youtube.com/user/itzikreich/search?query=CSM)<i class="fab fa-youtube"></i>
+* The [Dell Technologies blog announcement](https://infohub.delltechnologies.com/p/dell-container-storage-modules-1-5-release/)
+* Watch CSM demos on our Youtube channel : [https://www.youtube.com/user/itzikreich/](https://www.youtube.com/playlist?list=PL2nlzNk2-VMHsKVguetbetbmxd4eMfc_X)<i class="fab fa-youtube"></i>
 * Read the [FAQs](https://dell.github.io/csm-docs/docs/faq/)
 * Subscribe to Github notification and be informed of the latest releases on: [https://github.com/dell/csm](https://github.com/dell/csm)<i class="fab fa-github"></i>
 * Ask for help or chat with us on [Slack](https://dell-csm.slack.com)<i class="fab fa-slack"></i>
