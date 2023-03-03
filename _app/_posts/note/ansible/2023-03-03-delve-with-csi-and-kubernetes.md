@@ -42,10 +42,6 @@ And we add it to the `Dockerfile` with a [`COPY`](https://github.com/coulof/csi-
 
 ## Delve
 
-There are several debugger options available for Go, including the well-established GDB, a native solution like Delve, or an integrated debugger in your favorite IDE. For our purposes, we prefer to use Delve as it allows us to connect to a remote Kubernetes cluster. Additionally, our Dockerfile employs a multi-stage build approach, with one stage for compiling the driver and a final image containing the binary."
-
-
-
 There are several debugger options available for Go, you can use the venerable [GDB](https://go.dev/doc/gdb){% fai fa-brands fa-golang %}, a native solution like like [delve](https://github.com/go-delve/delve){% fai %} or an integrated debugger in your favorite IDE.
 
 For our purposes, we prefer to use Delve as it allows us to connect to a remote Kubernetes cluster
